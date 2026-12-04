@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}发布帖子{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>发布帖子</h2>
+    <p style="color:#b8b5c9;margin-bottom:12px;">发布后，社区里所有人都能看到这条动态。</p>
+    <form method="post">
+        <input name="title" placeholder="帖子标题" required>
+        <textarea name="content" rows="7" placeholder="可以分享AI聊天记录、人设设定、心情动态等" required></textarea>
+        <button type="submit" class="btn">发布</button>
+    </form>
+</div>
+{% endblock %}
