@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}我的日记{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>我的日记</h2>
+    <a href="{{url_for('diary_add')}}" class="btn">写新日记</a>
+
+    {% for d in diaries %}
+    <div style="border:1px solid #2b2b3d;padding:14px;border-radius:12px;margin:12px 0;background:#1a1a22;">
+        <h4 style="color:#ffffff;margin-bottom:8px;">{{d.title}}</h4>
+        <p style="color:#777;font-size:13px;margin-bottom:10px;">{{d.create_time}}</p>
+        <p>{{d.content}}</p>
+    </div>
+    {% else %}
+    <p>暂无日记</p>
+    {% endfor %}
+</div>
+{% endblock %}
