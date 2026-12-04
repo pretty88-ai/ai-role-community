@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}写日记{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>写日记</h2>
+    <form method="post">
+        <input name="title" placeholder="日记标题" required>
+        <textarea name="content" rows="6" placeholder="写下你的心情和想法" required></textarea>
+        <button type="submit" class="btn">保存日记</button>
+    </form>
+</div>
+{% endblock %}
