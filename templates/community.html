@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}社区动态{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>社区广场 · 所有人动态</h2>
+    <a href="{{url_for('post_add')}}" class="btn">发布新帖子</a>
+
+    {% for p in posts %}
+    <div style="border:1px solid #2b2b3d;padding:16px;border-radius:12px;margin:12px 0;background:#1a1a22;">
+        <h4 style="color:#ffffff;margin-bottom:8px;">{{p.title}}</h4>
+        <p style="color:#777;font-size:13px;margin-bottom:10px;">发布者：{{p.user.username}}｜{{p.create_time}}</p>
+        <p style="margin:10px 0;">{{p.content}}</p>
+        <a href="{{url_for('post_detail',post_id=p.id)}}" class="btn">查看详情&评论点赞</a>
+        {% if p.user_id == myid %}
+        <a href="{{url_for('post_del',post_id=p.id)}}" class="btn del">删除我的帖子</a>
+        {% endif %}
+    </div>
+    {% else %}
+    <p>还没有人发帖子，你来发第一条吧。</p>
+    {% endfor %}
+</div>
+{% endblock %}
