@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}创建角色{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>创建自定义角色</h2>
+    <form method="post">
+        <input name="role_name" placeholder="角色名，如：温柔学姐" required>
+        <textarea name="prompt" rows="6"
+            placeholder="角色设定 / system prompt，如：你是一位温柔的学姐，说话带点俏皮……"
+            required></textarea>
+        <button type="submit" class="btn">创建</button>
+    </form>
+</div>
+{% endblock %}
