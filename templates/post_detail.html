@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}帖子详情{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>{{post.title}}</h2>
+    <p style="color:#777;font-size:13px;">作者：{{post.user.username}}｜{{post.create_time}}</p>
+    <p style="margin:12px 0;">{{post.content}}</p>
+
+    <a href="{{url_for('post_like',post_id=post.id)}}" class="btn">
+        {% if has_like %}✅已点赞{% else %}点赞{% endif %}
+    </a>
+
+    {% if post.user_id == myid %}
+    <a href="{{url_for('post_del',post_id=post.id)}}" class="btn del">删除帖子</a>
+    {% endif %}
+
+    <hr>
+
+    <h4>评论区</h4>
+    {% for c in comments %}
+    <div style="padding:10px;border-bottom:1px solid #2b2b3d;">
+        <b style="color:#cbb9ff;">{{c.user.username}}</b>
+        <p style="margin:6px 0;">{{c.content}}</p>
+        <p style="font-size:12px;color:#888;">{{c.create_time}}</p>
+    </div>
+    {% else %}
+    <p>暂无评论</p>
+    {% endfor %}
+
+    <form method="post" action="{{url_for('post_comment',post_id=post.id)}}" style="margin-top:12px;">
+        <textarea name="content" placeholder="写评论" required></textarea>
+        <button type="submit" class="btn">提交评论</button>
+    </form>
+</div>
+{% endblock %}
